@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dve skije · Slobodni termini / Available dates · Kopaonik</title>
+<meta name="description" content="Apartman Dve skije, Šišarka, Kopaonik. Slobodni termini i kontakt. Available dates and contact.">
+<meta property="og:title" content="Dve skije · Slobodni termini / Available dates">
+<meta property="og:description" content="Apartman Dve skije, Šišarka, Kopaonik. Rezervišite u DM-u uz 10% popusta / Book in DM for 10% off.">
+<meta property="og:image" content="logo.jpg">
+<meta name="theme-color" content="#2F4A3A">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#2F4A3A; --deep:#22362A; --cream:#F4EEE3; --ivory:#FAF7F2;
+    --sand:#E6DCCD; --taupe:#A88B74; --brown:#8A6A52; --cocoa:#4B3A2F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ivory); color:var(--cocoa);
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:400; font-size:16px; line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* language toggle: show one language at a time */
+  body.lang-sr [lang="en"].t, body.lang-en [lang="sr"].t{display:none!important}
+
+  .topbar{display:flex;justify-content:flex-end;padding:14px 0 0}
+  .langs{display:inline-flex;border:1px solid var(--taupe);border-radius:999px;overflow:hidden;background:#fff}
+  .langs button{
+    font:500 12px/1 "Montserrat",sans-serif;letter-spacing:.18em;
+    padding:9px 14px;border:0;background:transparent;color:var(--brown);cursor:pointer
+  }
+  .langs button[aria-pressed="true"]{background:var(--forest);color:var(--cream)}
+
+  header{text-align:center;padding:10px 0 8px}
+  .logo{
+    width:128px;height:128px;border-radius:50%;display:block;margin:0 auto 14px;
+    box-shadow:0 0 0 5px var(--ivory),0 0 0 6px var(--taupe);
+  }
+  .script{font-family:"Pinyon Script",cursive;font-size:44px;line-height:1;color:var(--forest);margin:0}
+  .place{
+    font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brown);margin:8px 0 0
+  }
+  .rule{width:150px;height:1px;background:var(--taupe);margin:22px auto;position:relative;border:0}
+  .rule::after{
+    content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;
+    background:var(--ivory);border:1px solid var(--taupe);transform:translate(-50%,-50%) rotate(45deg)
+  }
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+    font-size:clamp(38px,9vw,58px);line-height:1.05;margin:0;color:var(--cocoa)
+  }
+  .sub{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--brown);
+    font-size:clamp(20px,4.6vw,26px);margin:6px 0 0
+  }
+
+  .note{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--sand);border-radius:14px;padding:14px 16px;margin:6px 0 16px;font-size:14.5px
+  }
+  .note .ico{flex:0 0 auto;width:22px;height:22px;margin-top:1px;color:var(--brown)}
+  .note p{margin:0}
+
+  .cal{
+    background:#fff;border:1px solid var(--sand);border-radius:16px;padding:8px;
+    box-shadow:0 10px 30px -18px rgba(75,58,47,.45)
+  }
+  .cal-frame{position:relative;width:100%;height:600px;border-radius:10px;overflow:hidden}
+  .cal-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (max-width:560px){ .cal-frame{height:520px} }
+  .cal-link{display:block;text-align:center;font-size:13px;color:var(--brown);margin:10px 0 0}
+
+  .offer{
+    margin:28px 0 8px;text-align:center;background:var(--forest);color:var(--cream);
+    border-radius:18px;padding:26px 18px 24px;position:relative;overflow:hidden
+  }
+  .offer .badge{
+    display:inline-block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    border:1px solid rgba(244,238,227,.55);border-radius:999px;padding:6px 14px;margin-bottom:12px
+  }
+  .offer h2{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(30px,7.5vw,42px);
+    line-height:1.1;margin:0
+  }
+  .offer h2 b{font-weight:600;color:#fff}
+  .offer p{margin:8px 0 0;font-size:14.5px;color:rgba(244,238,227,.88)}
+
+  .section-title{
+    text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brown);
+    margin:34px 0 14px
+  }
+  .phone-big{
+    text-align:center;margin:0 0 16px;
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;font-weight:600
+  }
+  .phone-big a{text-decoration:none}
+  .buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:640px){ .buttons{grid-template-columns:repeat(4,1fr)} }
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:12px 14px;border-radius:14px;text-decoration:none;
+    font-weight:500;font-size:15px;letter-spacing:.02em;
+    border:1px solid var(--taupe);background:#fff;color:var(--cocoa);
+    transition:transform .15s ease, box-shadow .15s ease
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -12px rgba(75,58,47,.6)}
+  .btn svg{width:22px;height:22px;flex:0 0 auto}
+  .btn.call{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+  .btn.wa svg{color:#25D366}
+  .btn.vb svg{color:#7360F2}
+  .btn.sms svg{color:var(--brown)}
+  .btn.mail{grid-column:1/-1;background:var(--cream)}
+  .btn.mail span{word-break:break-all}
+
+  .info{display:grid;gap:12px;margin-top:4px}
+  @media (min-width:640px){ .info{grid-template-columns:repeat(3,1fr)} }
+  .card{
+    background:#fff;border:1px solid var(--sand);border-radius:14px;padding:16px;text-align:center;
+    text-decoration:none;display:block
+  }
+  .card .k{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--brown);margin:0 0 6px}
+  .card .v{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:500;margin:0;line-height:1.2}
+  a.card:hover{border-color:var(--taupe)}
+
+  footer{text-align:center;padding:34px 0 40px;font-size:12.5px;color:var(--brown)}
+  footer .script{font-size:30px;margin-bottom:4px}
+  .enq{
+    margin:28px 0 0;background:#fff;border:1px solid var(--sand);border-radius:18px;padding:22px 18px 20px;
+    box-shadow:0 10px 30px -18px rgba(75,58,47,.45)
+  }
+  .enq h2{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(28px,7vw,36px);
+    text-align:center;margin:0;line-height:1.1
+  }
+  .enq .lead{text-align:center;font-size:14px;color:var(--brown);margin:6px 0 18px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+  .field label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brown)}
+  .field input,.field select,.field textarea{
+    font:400 16px/1.3 "Montserrat",sans-serif;color:var(--cocoa);background:var(--ivory);
+    border:1px solid var(--sand);border-radius:12px;padding:12px;width:100%;min-height:48px;
+    -webkit-appearance:none;appearance:none
+  }
+  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--brown) 50%),linear-gradient(135deg,var(--brown) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+  .field textarea{min-height:70px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--taupe);outline-offset:1px}
+  .summary{
+    text-align:center;font-size:14px;margin:2px 0 14px;min-height:21px;color:var(--cocoa)
+  }
+  .summary.err{color:#9a3b2a}
+  .enq .buttons{grid-template-columns:repeat(2,1fr)}
+  @media (min-width:640px){ .enq .buttons{grid-template-columns:repeat(4,1fr)} }
+  .enq .btn{cursor:pointer;font-family:inherit;white-space:nowrap}
+  @media (min-width:640px){ .enq .btn{font-size:14px;padding:12px 8px;gap:8px} }
+  .btn.ig svg{color:#C13584}
+  .enq .buttons .btn.ig{grid-column:1/-1}
+  @media (min-width:640px){ .enq .buttons{grid-template-columns:repeat(5,1fr)} .enq .buttons .btn.ig{grid-column:auto} }
+  .enq .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .hint{text-align:center;font-size:13px;color:var(--brown);margin:12px 0 0;min-height:18px}
+</style>
+</head>
+<body class="lang-sr">
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="langs" role="group" aria-label="Jezik / Language">
+      <button type="button" data-lang="sr" aria-pressed="true">SR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <header>
+    <img class="logo" src="logo.jpg" width="128" height="128" alt="Dve skije · Kopaonik logo">
+    <p class="script">Dve skije</p>
+    <p class="place">Šišarka · Kopaonik</p>
+    <div class="rule"></div>
+    <h1 class="t" lang="sr">Slobodni termini</h1>
+    <h1 class="t" lang="en">Available dates</h1>
+    <p class="sub t" lang="sr">Available dates</p>
+    <p class="sub t" lang="en">Slobodni termini</p>
+  </header>
+
+  <div class="rule"></div>
+
+  <div class="note">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4M9 14l6 4M15 14l-6 4"/></svg>
+    <p class="t" lang="sr">Datumi označeni u kalendaru (<em>„CLOSED – Not available”</em> ili <em>„Zauzeto / Busy”</em>) su <strong>zauzeti</strong>. Svi ostali datumi su slobodni. Kalendar se automatski osvežava, a za potvrdu nam samo pošaljite poruku.</p>
+    <p class="t" lang="en">Dates marked in the calendar (<em>“CLOSED – Not available”</em> or <em>“Busy”</em>) are <strong>not available</strong>. All other dates are free. The calendar updates automatically; just message us to confirm.</p>
+  </div>
+
+  <div class="cal">
+    <div class="cal-frame">
+      <iframe id="gcal" src="https://calendar.google.com/calendar/embed?src=pftkunhhnkphpe0f3111pskdrs7qq97n%40import.calendar.google.com&ctz=Europe%2FBelgrade&showTitle=0&showPrint=0&showCalendars=0" style="border: 0" width="800" height="600" frameborder="0" scrolling="no" title="Kalendar zauzetosti / Availability calendar" loading="lazy"></iframe>
+    </div>
+  </div>
+  <a class="cal-link t" lang="sr" href="https://calendar.google.com/calendar/embed?src=pftkunhhnkphpe0f3111pskdrs7qq97n%40import.calendar.google.com&ctz=Europe%2FBelgrade" target="_blank" rel="noopener">Otvori kalendar preko celog ekrana ↗</a>
+  <a class="cal-link t" lang="en" href="https://calendar.google.com/calendar/embed?src=pftkunhhnkphpe0f3111pskdrs7qq97n%40import.calendar.google.com&ctz=Europe%2FBelgrade" target="_blank" rel="noopener">Open the calendar full screen ↗</a>
+
+  <section class="enq" id="upit" aria-labelledby="enq-title">
+    <h2 id="enq-title" class="t" lang="sr">Pošaljite upit</h2>
+    <h2 class="t" lang="en">Send an enquiry</h2>
+    <p class="lead t" lang="sr">Izaberite datume (najmanje 3 noćenja) i pošaljite nam poruku jednim klikom. Odgovaramo brzo 🤍</p>
+    <p class="lead t" lang="en">Pick your dates (minimum 3 nights) and send us a message in one tap. We reply fast 🤍</p>
+    <form id="enq" novalidate onsubmit="return false">
+      <div class="grid2">
+        <div class="field">
+          <label for="f-in"><span class="t" lang="sr">Dolazak</span><span class="t" lang="en">Arrival</span></label>
+          <input type="date" id="f-in" required>
+        </div>
+        <div class="field">
+          <label for="f-out"><span class="t" lang="sr">Odlazak</span><span class="t" lang="en">Departure</span></label>
+          <input type="date" id="f-out" required>
+        </div>
+        <div class="field">
+          <label for="f-ad"><span class="t" lang="sr">Odrasli</span><span class="t" lang="en">Adults</span></label>
+          <select id="f-ad"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        </div>
+        <div class="field">
+          <label for="f-ch"><span class="t" lang="sr">Deca</span><span class="t" lang="en">Children</span></label>
+          <select id="f-ch"><option selected>0</option><option>1</option><option>2</option><option>3</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-name"><span class="t" lang="sr">Ime (nije obavezno)</span><span class="t" lang="en">Name (optional)</span></label>
+        <input type="text" id="f-name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="f-note"><span class="t" lang="sr">Napomena (nije obavezno)</span><span class="t" lang="en">Note (optional)</span></label>
+        <textarea id="f-note"></textarea>
+      </div>
+      <p class="summary" id="f-sum" aria-live="polite"></p>
+      <div class="buttons">
+        <a class="btn ig" id="s-ig" href="https://ig.me/m/apartmandveskije" target="_blank" rel="noopener" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+          Instagram DM
+        </a>
+        <a class="btn wa" id="s-wa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp
+        </a>
+        <a class="btn vb" id="s-vb" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.8c5 0 8.5 2 8.5 7.6 0 5.5-3.4 7.6-8.5 7.6-.7 0-1.4 0-2-.1L6.5 21v-3.6c-2-1.2-3-3.4-3-7 0-5.6 3.5-7.6 8.5-7.6z"/><path d="M9.3 7.6c.4-.3.9-.2 1.1.2l.7 1.2c.2.4.1.8-.2 1l-.4.3c.4 1 1.2 1.8 2.2 2.2l.3-.4c.2-.3.6-.4 1-.2l1.2.7c.4.2.5.7.2 1.1-.6.8-1.5 1.1-2.4.7a7.6 7.6 0 0 1-4.4-4.4c-.4-.9-.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>
+          Viber
+        </a>
+        <a class="btn sms" id="s-sms" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9l-5 3.5v-3.5h0A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M7 11h.01M12 11h.01M17 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg>
+          SMS
+        </a>
+        <a class="btn" id="s-mail" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          Email
+        </a>
+      </div>
+      <p class="hint" id="f-hint" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="offer">
+    <span class="badge t" lang="sr">Direktna rezervacija</span>
+    <span class="badge t" lang="en">Book direct</span>
+    <h2 class="t" lang="sr">Rezervišite u DM-u · <b>10% popusta</b></h2>
+    <h2 class="t" lang="en">Book in DM · <b>10% discount</b></h2>
+    <p class="t" lang="sr">Pošaljite nam datume i broj gostiju (do 4 osobe, min. 3 noćenja). Odgovaramo brzo 🤍</p>
+    <p class="t" lang="en">Send us your dates and number of guests (up to 4, min. 3 nights). We reply fast 🤍</p>
+  </section>
+
+  <p class="section-title t" lang="sr">Kontakt</p>
+  <p class="section-title t" lang="en">Contact</p>
+  <p class="phone-big"><a href="tel:+381669212041">066 921 2041</a></p>
+
+  <div class="buttons">
+    <a class="btn call" href="tel:+381669212041">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4.2 1.6V18a2.5 2.5 0 0 1-2.5 2.5A15.5 15.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg>
+      <span class="t" lang="sr">Pozovi</span><span class="t" lang="en">Call</span>
+    </a>
+    <a class="btn wa" href="https://wa.me/381669212041" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+      WhatsApp
+    </a>
+    <a class="btn vb" href="viber://chat?number=%2B381669212041">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2.8c5 0 8.5 2 8.5 7.6 0 5.5-3.4 7.6-8.5 7.6-.7 0-1.4 0-2-.1L6.5 21v-3.6c-2-1.2-3-3.4-3-7 0-5.6 3.5-7.6 8.5-7.6z"/><path d="M9.3 7.6c.4-.3.9-.2 1.1.2l.7 1.2c.2.4.1.8-.2 1l-.4.3c.4 1 1.2 1.8 2.2 2.2l.3-.4c.2-.3.6-.4 1-.2l1.2.7c.4.2.5.7.2 1.1-.6.8-1.5 1.1-2.4.7a7.6 7.6 0 0 1-4.4-4.4c-.4-.9-.1-1.8.7-2.4z" fill="currentColor" stroke="none"/></svg>
+      Viber
+    </a>
+    <a class="btn sms" href="sms:+381669212041">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H9l-5 3.5v-3.5h0A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M7 11h.01M12 11h.01M17 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg>
+      SMS
+    </a>
+    <a class="btn ig" style="grid-column:1/-1" href="https://ig.me/m/apartmandveskije" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+      Instagram DM · @apartmandveskije
+    </a>
+    <a class="btn mail" href="mailto:aleksandarsale.sekulic@gmail.com?subject=Dve%20skije%20-%20upit%20%2F%20enquiry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+      <span>aleksandarsale.sekulic@gmail.com</span>
+    </a>
+  </div>
+
+  <p class="section-title t" lang="sr">Apartman</p>
+  <p class="section-title t" lang="en">The apartment</p>
+  <div class="info">
+    <a class="card" href="https://www.instagram.com/apartmandveskije/" target="_blank" rel="noopener">
+      <p class="k">Instagram</p>
+      <p class="v">@apartmandveskije</p>
+    </a>
+    <a class="card" href="https://maps.app.goo.gl/RNw7tVRstKrcj4358" target="_blank" rel="noopener">
+      <p class="k t" lang="sr">Lokacija</p><p class="k t" lang="en">Location</p>
+      <p class="v">📍 Šišarka, Kopaonik</p>
+    </a>
+    <a class="card" href="https://www.booking.com/hotel/rs/apartmani-sisarka-1.html" target="_blank" rel="noopener">
+      <p class="k">Booking.com</p>
+      <p class="v t" lang="sr">Rezervacija online</p>
+      <p class="v t" lang="en">Book online</p>
+    </a>
+  </div>
+
+  <div class="note" style="margin-top:16px">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 20 9.5 8l4 6.5 2.5-4L21 20z"/><circle cx="17" cy="5.5" r="1.8"/></svg>
+    <p class="t" lang="sr">Nov, moderan apartman za do 4 osobe · bračni krevet i rasklopiva sofa · terasa sa pogledom na šumu · ski ostava · parking · Wi‑Fi · 5 minuta kolima do staza. Minimalan boravak 3 noćenja. Check-in 13–18h, check-out 8–10h.</p>
+    <p class="t" lang="en">New, modern apartment for up to 4 guests · double bed and sofa bed · balcony facing the forest · ski storage · parking · Wi‑Fi · 5-minute drive to the slopes. Minimum stay 3 nights. Check-in 1–6 PM, check-out 8–10 AM.</p>
+  </div>
+
+  <footer>
+    <p class="script">Dve skije</p>
+    <p class="t" lang="sr">Apartman Dve skije · objekat Šišarka · Kopaonik, Srbija</p>
+    <p class="t" lang="en">Apartman Dve skije · Šišarka building · Kopaonik, Serbia</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // ===== DIREKTNE REZERVACIJE / DIRECT BOOKINGS =====
+  // Nalepite ID vašeg Google kalendara za direktne rezervacije između navodnika.
+  // Paste the Calendar ID of your direct-bookings Google Calendar between the quotes.
+  // Primer / example: "abc123def456@group.calendar.google.com"
+  var DIRECT_CAL = "";
+  // ===================================================
+  var BASE = "https://calendar.google.com/calendar/embed?src=pftkunhhnkphpe0f3111pskdrs7qq97n%40import.calendar.google.com&ctz=Europe%2FBelgrade&showTitle=0&showPrint=0&showCalendars=0";
+  if (DIRECT_CAL) BASE += "&src=" + encodeURIComponent(DIRECT_CAL) + "&color=%238A6A52";
+  var frame = document.getElementById("gcal");
+  var current = null;
+  function setLang(l, first){
+    current = l;
+    document.body.className = "lang-" + l;
+    document.documentElement.lang = l;
+    document.title = l === "sr"
+      ? "Dve skije · Slobodni termini · Kopaonik"
+      : "Dve skije · Available dates · Kopaonik";
+    var btns = document.querySelectorAll(".langs button");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].dataset.lang === l ? "true" : "false");
+    // Calendar interface language follows the toggle (Google's hl parameter)
+    // (Google's "sr" is Cyrillic only, so Serbian keeps the visitor's own browser language)
+    var src = l === "en" ? BASE + "&hl=en" : BASE;
+    if (!first || l === "en" || DIRECT_CAL) frame.src = src;
+    try { localStorage.setItem("dveskije-lang", l); } catch(e){}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("dveskije-lang"); } catch(e){}
+  var nav = (navigator.language || "sr").toLowerCase();
+  var guess = /^(sr|hr|bs|me|sh|mk|sl)/.test(nav) ? "sr" : "en";
+  setLang(saved || guess, true);
+  var btns = document.querySelectorAll(".langs button");
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function(){
+    if (this.dataset.lang !== current) setLang(this.dataset.lang, false);
+  });
+})();
+</script>
+<script>
+(function(){
+  var PHONE = "381669212041", EMAIL = "aleksandarsale.sekulic@gmail.com", MAX = 4, MIN_NIGHTS = 3;
+  var $ = function(id){ return document.getElementById(id); };
+  var fin = $("f-in"), fout = $("f-out"), fad = $("f-ad"), fch = $("f-ch"), fname = $("f-name"), fnote = $("f-note");
+  var sum = $("f-sum"), hint = $("f-hint");
+  var links = { ig: $("s-ig"), wa: $("s-wa"), vb: $("s-vb"), sms: $("s-sms"), mail: $("s-mail") };
+  function lang(){ return document.body.className.indexOf("lang-en") >= 0 ? "en" : "sr"; }
+  function iso(d){ return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
+  function parse(v){ if(!v) return null; var p = v.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function fmt(d){ return d.getDate() + "." + (d.getMonth()+1) + "." + d.getFullYear() + "."; }
+  var today = new Date(); today.setHours(0,0,0,0);
+  fin.min = iso(today);
+  fin.addEventListener("change", function(){
+    var a = parse(fin.value);
+    if (a) { var n = new Date(a); n.setDate(n.getDate()+MIN_NIGHTS); fout.min = iso(n);
+      if (!fout.value || parse(fout.value) < n) fout.value = iso(n); }
+    update();
+  });
+  [fout, fad, fch, fname, fnote].forEach(function(el){ el.addEventListener("input", update); el.addEventListener("change", update); });
+
+  function state(){
+    var L = lang(), a = parse(fin.value), b = parse(fout.value);
+    var ad = +fad.value, ch = +fch.value;
+    if (!a || !b) return { err: L === "sr" ? "Izaberite datum dolaska i odlaska." : "Choose your arrival and departure dates.", soft: true };
+    if (a < today) return { err: L === "sr" ? "Datum dolaska je u prošlosti." : "The arrival date is in the past." };
+    var nights = Math.round((b - a) / 86400000);
+    if (nights < 1) return { err: L === "sr" ? "Odlazak mora biti posle dolaska." : "Departure must be after arrival." };
+    if (nights < MIN_NIGHTS) return { err: L === "sr" ? "Minimalan boravak je 3 noćenja." : "Minimum stay is 3 nights." };
+    if (ad + ch > MAX) return { err: L === "sr" ? "Apartman prima najviše 4 osobe." : "The apartment sleeps up to 4 guests." };
+    var msg;
+    if (L === "sr") {
+      msg = "Zdravo! Zanima me apartman Dve skije na Kopaoniku.\n" +
+        "Dolazak: " + fmt(a) + "\nOdlazak: " + fmt(b) + "\n" +
+        "Broj noćenja: " + nights + "\nOdrasli: " + ad + (ch ? ", deca: " + ch : "") +
+        (fnote.value.trim() ? "\nNapomena: " + fnote.value.trim() : "") +
+        (fname.value.trim() ? "\n\n" + fname.value.trim() : "");
+    } else {
+      msg = "Hello! I'm interested in the Dve skije apartment on Kopaonik.\n" +
+        "Arrival: " + fmt(a) + "\nDeparture: " + fmt(b) + "\n" +
+        "Nights: " + nights + "\nAdults: " + ad + (ch ? ", children: " + ch : "") +
+        (fnote.value.trim() ? "\nNote: " + fnote.value.trim() : "") +
+        (fname.value.trim() ? "\n\n" + fname.value.trim() : "");
+    }
+    var label = L === "sr"
+      ? fmt(a) + " – " + fmt(b) + " · " + nights + (nights === 1 ? " noćenje" : nights < 5 ? " noćenja" : " noćenja") + " · " + (ad + ch) + (ad + ch === 1 ? " osoba" : " osobe")
+      : fmt(a) + " – " + fmt(b) + " · " + nights + (nights === 1 ? " night" : " nights") + " · " + (ad + ch) + (ad + ch === 1 ? " guest" : " guests");
+    return { msg: msg, label: label, a: a, b: b };
+  }
+  var cur = null;
+  function update(){
+    var s = state(); cur = s; hint.textContent = "";
+    if (s.err) {
+      sum.textContent = s.err; sum.className = s.soft ? "summary" : "summary err";
+      for (var k in links) { links[k].setAttribute("aria-disabled", "true"); if (k !== "ig") links[k].href = "#"; }
+      return;
+    }
+    sum.textContent = s.label; sum.className = "summary";
+    var t = encodeURIComponent(s.msg);
+    links.wa.href = "https://wa.me/" + PHONE + "?text=" + t;
+    links.vb.href = "viber://chat?number=%2B" + PHONE;
+    links.sms.href = "sms:+" + PHONE + "?&body=" + t;
+    var subj = lang() === "sr" ? "Upit: Dve skije " + fmt(s.a) + " – " + fmt(s.b) : "Enquiry: Dve skije " + fmt(s.a) + " – " + fmt(s.b);
+    links.mail.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + t;
+    for (var k2 in links) links[k2].setAttribute("aria-disabled", "false");
+  }
+  // Instagram and Viber can't prefill a message, so copy it first; email copies too as a fallback
+  function copyThen(sr, en){
+    if (!cur || cur.err) return;
+    var done = function(){ hint.textContent = lang() === "sr" ? sr : en; };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cur.msg).then(done, done);
+      else { var ta = document.createElement("textarea"); ta.value = cur.msg; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); }
+    } catch(e) { done(); }
+  }
+  links.ig.addEventListener("click", function(){ copyThen("Poruka je kopirana: u Instagram DM-u je samo nalepite i pošaljite.", "Message copied: just paste it in the Instagram DM and send."); });
+  links.vb.addEventListener("click", function(){ copyThen("Poruka je kopirana: u Viberu je samo nalepite i pošaljite.", "Message copied: just paste it in Viber and send."); });
+  links.mail.addEventListener("click", function(){ copyThen("Poruka je kopirana. Ako se aplikacija za mejl ne otvori, pošaljite je na " + EMAIL, "Message copied. If your mail app doesn't open, send it to " + EMAIL); });
+  var btns = document.querySelectorAll(".langs button");
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function(){ setTimeout(update, 0); });
+  update();
+})();
+</script>
+</body>
+</html>
